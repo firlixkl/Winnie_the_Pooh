@@ -1,0 +1,230 @@
+{
+  "started_at": "2026-11-24T19:33:38.030577+00:00",
+  "target": "127.0.0.1",
+  "resolved_ips": [
+    "127.0.0.1"
+  ],
+  "summary": {
+    "total": 36,
+    "transport_ok": 30,
+    "transport_failed": 6
+  },
+  "results": [
+    {
+      "service": "ssh",
+      "test": "banner SSH + identificación cliente",
+      "ok": true,
+      "detail": "TCP conectado; respuesta=b'SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3\\r\\n\\x00\\x00\\x02l\\n\\x14a\\xba\\xaa\\xc7\\xb3t\\xae\\xcc1\\x96z\\xdb{y\\xf2\\x0e\\x00\\x00\\x00\\xa4mlkem768x25519-sha256,curve25519-sha256,curve25519-sha'"
+    },
+    {
+      "service": "ssh",
+      "test": "autenticación fallida usuario qa_probe",
+      "ok": true,
+      "detail": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.\nqa_probe@127.0.0.1: Permission denied (publickey,password).\n"
+    },
+    {
+      "service": "ssh",
+      "test": "autenticación fallida usuario backup_probe",
+      "ok": true,
+      "detail": "Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.\nbackup_probe@127.0.0.1: Permission denied (publickey,password).\n"
+    },
+    {
+      "service": "telnet",
+      "test": "negociación + credenciales ficticias",
+      "ok": true,
+      "detail": "banner=b'\\xff\\xfd\\x1flogin: '; respuesta=b'\\xff\\xfe\\x01\\xff\\xfb\\x01Password: '"
+    },
+    {
+      "service": "ftp",
+      "test": "banner + USER/PASS fallido",
+      "ok": false,
+      "detail": "[Errno 111] Connection refused"
+    },
+    {
+      "service": "mysql",
+      "test": "conexión y lectura handshake (sin login)",
+      "ok": false,
+      "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "service": "redis",
+      "test": "comando de reconocimiento inocuo #1",
+      "ok": false,
+      "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "service": "redis",
+      "test": "comando de reconocimiento inocuo #2",
+      "ok": false,
+      "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "service": "redis",
+      "test": "comando de reconocimiento inocuo #3",
+      "ok": false,
+      "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "service": "redis",
+      "test": "comando de reconocimiento inocuo #4",
+      "ok": false,
+      "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "service": "web",
+      "test": "portada",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /index.php",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /robots.txt",
+      "ok": true,
+      "detail": "HTTP 200; bytes=153"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /.env",
+      "ok": true,
+      "detail": "HTTP 200; bytes=473"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /.git/config",
+      "ok": true,
+      "detail": "HTTP 200; bytes=265"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /.git/HEAD",
+      "ok": true,
+      "detail": "HTTP 200; bytes=21"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /backup.zip",
+      "ok": true,
+      "detail": "HTTP 200; bytes=22"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /server-status",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /wp-login.php",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "descubrimiento /phpmyadmin/",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "login fallido /login",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "login fallido /admin",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "login fallido /wp-login.php",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "login fallido /phpmyadmin/",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "SQLi boolean-based",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "SQLi UNION",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "SQLi time-based (payload textual)",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "LFI traversal",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "LFI php-filter",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "RFI bloqueada",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "Command injection separador ;",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "Command injection &&",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "Command injection pipe",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "XSS reflejado",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "XSS reflejado por POST",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    },
+    {
+      "service": "web",
+      "test": "subida fichero benigno",
+      "ok": true,
+      "detail": "HTTP 200; bytes=512"
+    }
+  ]
+}
